@@ -1,9 +1,10 @@
 # GTA3-PILOT - Perfil de Proyecto Soluctions1
 
 ## Metadatos
-- **Versión del framework**: S1-0.1.0 (fijado en commit <hash-pendiente>)
+- **Versión del framework de referencia**: 0.1.0 (commit `ce9b02ed66206360d116d86133a68cf77a1765fa`)
+- **Fijación en el proyecto consumidor**: NOT VERIFIED (no gestionada por este repositorio; ver `docs/ADOPTION_GUIDE.md`)
 - **Riesgo reportado**: R2 (múltiples componentes, comportamiento de usuario)
-- **Estado**: Contexto histórico, no estado vigente revalidado
+- **Estado**: Contexto histórico; no revalidado en 0.1.1
 
 ## Objetivo
 Construir una vertical slice jugable en Godot 4.8.

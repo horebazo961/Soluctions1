@@ -2,6 +2,7 @@
 
 ## Meta
 - **ID**: ADR-<NUMBER>
+- **Versión del documento**: 0.1.1
 - **Fecha**: YYYY-MM-DD
 - **Autor**: <nombre>
 - **Estado**: PROPOSED / ACCEPTED / DEPRECATED
@@ -20,5 +21,5 @@ Descripción de la decisión tomada. ¿Qué se hace y por qué?
 ## Estado Futuro
 Cuándo y por qué esta decisión podría deprecarse.
 
-## Relación con Requisitos
-- S1-<NUMBER>: <cómo este ADR afecta el requisito>
+## Relación con Requisitos / Trazabilidad
+- S1-<NUMBER> o FIX-<N> / MAINT-<N> / DOC-<N> / OPS-<N>: <cómo este ADR afecta el elemento>

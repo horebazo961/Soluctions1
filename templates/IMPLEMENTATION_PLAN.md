@@ -1,9 +1,10 @@
 # TEMPLATE: IMPLEMENTATION_PLAN.md - Plan de Implementación Soluctions1
 
 ## Metadatos
-- **Característica**: S1-<NUMBER>
-- **Versión**: 0.1.0
+- **Característica / Trazabilidad**: S1-<NUMBER> o FIX-<N> / MAINT-<N> / DOC-<N> / OPS-<N>
+- **Versión del documento**: 0.1.1
 - **Riesgo**: R1 / R2 / R3
+- **Dimensiones de verificación aplicables**: <lista; indicar NOT APPLICABLE con motivo>
 
 ## 1. Tareas de Implementación
 | # | Tarea | Descripción | Comando/Comandos | Riesgo | Verificación |
@@ -24,14 +25,14 @@
 ```
 
 ## 4. Verificaciones Intermedias
-- Después de cada tarea crítica, ejecutar verificación correspondiente.
+- Después de cada tarea crítica, ejecutar la verificación correspondiente.
 - Estado esperado: PASS.
-- Si FAIL: detener y reportar antes de continuar.
+- Si FAIL o BLOCKED: detener y reportar antes de continuar.
 
 ## 5. Evidencia Esperada
-- `knowledge/evidence/S1-<NUMBER>_implementacion.md`
-- Capturas de pantalla si aplica.
-- Logs de ejecución.
+- En el framework: `evidence/<identificador>_<descripcion>.md` (o el manifiesto correspondiente).
+- En un proyecto consumidor: `evidence/` del propio repositorio, referenciando la versión/commit de Soluctions1.
+- Artefactos externos: indicar ruta, hash/versión y condiciones de acceso.
 
 ## 6. Rollback (si aplica)
 - Comandos de deshacer.

@@ -3,11 +3,12 @@
 ## Metadatos
 - **Identificador**: S1-<NUMBER> (reemplazar con número único)
 - **Título**: <Título descriptivo de la característica>
-- **Versión**: 0.1.0
+- **Versión del documento**: 0.1.1
 - **Autor**: <Nombre del agente o equipo>
 - **Fecha**: YYYY-MM-DD
 - **Riesgo**: R1 / R2 / R3 (definir)
 - **Prioridad**: P0 / P1 / P2 / P3
+- **Trazabilidad**: S1-<NUMBER> / FIX-<N> / MAINT-<N> / DOC-<N> / OPS-<N>
 
 ## 1. Descripción
 Descripción inequívoca de qué característica se está solicitando o implementando. Sin ambigüedades.
@@ -18,7 +19,7 @@ Descripción inequívoca de qué característica se está solicitando o implemen
 ## 3. Criterios de Aceptación
 | ID | Criterio | Prueba/Método | Evidencia |
 |----|----------|---------------|-----------|
-| S1-XXX | <Criterio observable> | <Cómo se prueba> | `<identificador>_<descripcion>.md` |
+| S1-XXX | <Criterio observable> | <Dimensión de verificación aplicable> | `evidence/<identificador>_<descripcion>.md` |
 
 ## 4. Requisitos Asociados
 - S1-<NUMBER>: <descripción>
@@ -36,4 +37,4 @@ Descripción inequívoca de qué característica se está solicitando o implemen
 ## 7. Historia de Cambios
 | Fecha | Versión | Cambio | Autor |
 |-------|---------|--------|-------|
-| YYYY-MM-DD | 0.1.0 | Creación inicial | <nombre> |
+| YYYY-MM-DD | 0.1.1 | Creación inicial | <nombre> |

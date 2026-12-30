@@ -1,31 +1,21 @@
-# GitHub Copilot Instructions - Soluctions1
+# GitHub Copilot Instructions - Soluctions1 (0.1.1)
 
-## Descubrimiento de Instrucciones
-Este archivo proporciona instrucciones para GitHub Copilot al trabajar con el framework Soluctions1. Copilot debe:
+Este archivo es un adaptador breve para GitHub Copilot dentro del repositorio Soluctions1.
 
-1. **Leer AGENTS.md primero** para entender la gobernanza, roles y estándares.
-2. **Consultar docs/CORE_STANDARD.md** para el estándar técnico central.
-3. **Identificar el perfil del proyecto** revisando docs en `docs/SPECIFICATION_METHOD.md` y perfiles en `projects/`.
-4. **Aplicar el ciclo DISCOVER → SPECIFY → PLAN → IMPLEMENT → REVIEW → VERIFY → EVIDENCE → ACCEPT** en todas las tareas.
+## Estado
+- Archivo existente en estructura estándar: FACT.
+- Reconocimiento por GitHub Copilot y aplicación efectiva de las instrucciones: NOT VERIFIED. No se ejecutó una prueba real con Copilot en el entorno de validación de 0.1.1 (ver `reports/AGENT_COMPATIBILITY_0.1.1.md`).
 
-## Patrones de Código
-- Los identificadores de requisitos deben seguir formato `S1-<NUMBER>`.
-- Las evidencias deben documentarse con: comando, entorno, versión, commit, resultado y artefactos disponibles.
-- Los cambios deben ser pequeños y trazables, con commits atómicos.
-- Nunca asumir que una hipótesis es un hecho.
+## Antes de actuar
+1. Leer `AGENTS.md` (contrato principal de gobernanza y roles).
+2. Leer `docs/CORE_STANDARD.md` (ciclo obligatorio).
+3. Consultar según la tarea: `docs/SPECIFICATION_METHOD.md`, `docs/RISK_MODEL.md`, `docs/EVIDENCE_AND_VERIFICATION.md`.
 
-## Estructuras Esperadas
-- `FEATURE_SPEC.md` para especificaciones de funcionalidad.
-- `IMPLEMENTATION_PLAN.md` para planes de implementación.
-- `ACCEPTANCE_REPORT.md` para informes de aceptación.
-- `ADR.md` para decisiones arquitectónicas.
-- `EVIDENCE_MANIFEST.md` para manifiestos de evidencia.
-
-## Restricciones
-- No generar código sin asociar un requisito identificable.
-- No declarar funcionalidades completas sin evidencia correspondiente.
-- Mantener trazabilidad entre requisitos, cambios y evidencias.
-
-## Integración con OpenCode
-- Este archivo complementa (no reemplaza) el `AGENTS.md` de OpenCode.
-- Para OpenCode: Leer el contrato de `AGENTS.md`, consultar documentos de `docs/`, identificar el perfil del proyecto, crear/actualizar especificaciones y planes, mantener trazabilidad.
+## Reglas mínimas
+- Seguir el ciclo DISCOVER → SPECIFY → PLAN → IMPLEMENT → REVIEW → VERIFY → EVIDENCE → ACCEPT.
+- No afirmar hechos sin evidencia reproducible.
+- Clasificar afirmaciones: FACT, ASSUMPTION, HYPOTHESIS, DECISION, CONSTRAINT, OPEN QUESTION.
+- Usar exclusivamente los estados: PASS, FAIL, NOT VERIFIED, BLOCKED, NOT APPLICABLE.
+- Trazabilidad: requisitos `S1-<NUMBER>`; cambios no funcionales con `FIX-`, `MAINT-`, `DOC-` u `OPS-` (ver `docs/SPECIFICATION_METHOD.md`).
+- Evidencia del framework en `evidence/` e informes en `reports/`; en proyectos consumidores, en su propio repositorio con la versión/commit de Soluctions1 fijada.
+- No confundir un archivo presente con una integración funcional ni una prueba verde con ausencia de defectos.
