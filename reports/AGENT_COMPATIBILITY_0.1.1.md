@@ -28,6 +28,7 @@
    - Estándar central: `docs/CORE_STANDARD.md` — "Estándar Central de Ingeniería Soluctions1 (0.1.1)"
    - Regla: "Nunca transformar una hipótesis en hecho por repetición." Clasificación: HYPOTHESIS = afirmación no verificada; FACT = verdad objetivable y comprobable.
 5. Segunda sesión nueva (`--title "S1-0.1.1-discovery-2"`): respondió el ciclo, la ruta del estándar central y la regla sobre hipótesis; `EXITCODE=0`.
+6. Sesión final sobre el commit `3ea46a26fe79f6e0458a99dc63690330bf505274` (`--title "S1-0.1.1-discovery-final"`): respondió correctamente ciclo obligatorio, `docs/CORE_STANDARD.md` (título 0.1.1), regla sobre hipótesis con diferencia FACT/HYPOTHESIS y nombre exacto del adaptador `CLAUDE.md`; `EXITCODE=0`.
 
 Evidencia completa: `evidence/OPENCODE_DISCOVERY_0.1.1.md`.
 

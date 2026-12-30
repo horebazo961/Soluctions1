@@ -1,9 +1,9 @@
 ﻿# VALIDATION_REPORT_0.1.1.md - Reporte de validacion Soluctions1
 
-- **Fecha**: 2026-12-29 21:21:48
+- **Fecha**: 2026-12-29 21:23:17
 - **Raiz**: C:\Users\DELL\OneDrive\Escritorio\H\...1_Actualizacion\Dias\29_12_26\Soluctions1
 - **Rama**: fix/soluctions1-hardening-0.1.1
-- **Commit**: ce9b02ed66206360d116d86133a68cf77a1765fa
+- **Commit**: 3ea46a26fe79f6e0458a99dc63690330bf505274
 - **Herramienta**: scripts/Validate-Soluctions1.ps1 (PowerShell 5.1+)
 
 ## Resultados
@@ -12,7 +12,7 @@
 |----|--------------|--------|---------|
 | V-01 | Archivos obligatorios base | PASS | 24 archivos base presentes |
 | V-02 | Estructura de directorios | PASS | Directorios presentes: docs, templates, projects, knowledge, reports, evidence, scripts, .github |
-| V-03 | Referencias internas existentes | PASS | 184 referencias tipo ruta verificadas en documentacion activa |
+| V-03 | Referencias internas existentes | PASS | 180 referencias tipo ruta verificadas en documentacion activa |
 | V-04 | Nombre correcto CLAUDE.md | PASS | CLAUDE.md existe; CLAIUDE.md no existe |
 | V-05 | Sin referencias activas a CLAIUDE.md | PASS | No se encontraron referencias en documentacion activa |
 | V-06 | Consistencia del inventario documental | PASS | Conteos base 8 docs / 5 templates / 3 projects / 3 knowledge + 5 raiz-adaptadores listados en README |

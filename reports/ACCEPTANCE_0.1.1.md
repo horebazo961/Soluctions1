@@ -4,13 +4,14 @@
 - **Versión**: 0.1.1 (hardening de 0.1.0)
 - **Fecha**: 2026-12-29
 - **Rama**: `fix/soluctions1-hardening-0.1.1`
-- **Commit base**: `ce9b02ed66206360d116d86133a68cf77a1765fa`
+- **Commit base**: `ce9b02ed66206360d116d86133a68cf77a1765fa` (`feat: initialize Soluctions1 engineering framework 0.1.0`)
+- **Commit de hardening**: `3ea46a26fe79f6e0458a99dc63690330bf505274`
 - **Agente**: hardening 0.1.1 (implementación + autoevaluación)
-- **Riesgo**: R2 (documentación, validación y compatibilidad de agentes)
-- **Estado de publicación**: pendiente de publicación al redactar este borrador; se actualiza tras push/PR.
+- **Riesgo**: R2 (documentación, validación y compatibilidad de agentes; sin cambios de producción)
+- **Estado de publicación**: pendiente de push/PR al redactar esta versión; se actualiza tras publicar la rama.
 
 ## 1. Resumen
-Se ejecutó la auditoría baseline de Soluctions1 0.1.0 (24 archivos) y se aplicaron correcciones documentales, metodológicas y de política de evidencia; se creó un validador reproducible en PowerShell y se ejecutaron pruebas reales de descubrimiento con OpenCode v2.0.24. Claude Code y GitHub Copilot no estaban disponibles en el entorno y quedaron BLOCKED.
+Se auditó Soluctions1 0.1.0 (24 archivos versionados), se corrigieron las inconsistencias documentales y metodológicas detectadas (AUD-01 a AUD-13), se creó el validador reproducible `scripts/Validate-Soluctions1.ps1` (14 comprobaciones) y se ejecutaron pruebas reales de descubrimiento con OpenCode v2.0.24 en tres sesiones nuevas. El validador devolvió 14/14 PASS sobre el commit de hardening `3ea46a2`. Claude Code y GitHub Copilot no estaban disponibles en el entorno: sus pruebas quedaron BLOCKED y documentadas.
 
 ## 2. Criterios de Aceptación
 
@@ -18,46 +19,86 @@ Se ejecutó la auditoría baseline de Soluctions1 0.1.0 (24 archivos) y se aplic
 |----|----------|-----------|-----------|
 | AC-01 | Nombre de adaptador correcto (`CLAUDE.md`, sin `CLAIUDE.md`) | PASS | `reports/VALIDATION_REPORT_0.1.1.md` (V-04, V-05) |
 | AC-02 | Referencias internas consistentes | PASS | `reports/VALIDATION_REPORT_0.1.1.md` (V-03, V-07) |
-| AC-03 | Sin patrones falsamente declarados Verificados | PASS | `knowledge/VERIFIED_PATTERNS.md`; `reports/VALIDATION_REPORT_0.1.1.md` (V-08) |
+| AC-03 | Sin patrones falsamente declarados Verificados | PASS | `knowledge/VERIFIED_PATTERNS.md` (S1-001/002/003 en Implementado); V-08 |
 | AC-04 | Política de evidencia coherente | PASS | `docs/EVIDENCE_AND_VERIFICATION.md`; `.gitignore`; `evidence/VALIDATION_MANIFEST_0.1.1.md`; V-11 |
 | AC-05 | Inventario correcto (24 base: 5 raíz/adaptadores, 8 docs, 5 templates, 3 projects, 3 knowledge) | PASS | `README.md`; `reports/AUDIT_0.1.1_BASELINE.md`; V-06 |
-| AC-06 | Guía de adopción técnicamente válida | PASS (revisión estática) | `docs/ADOPTION_GUIDE.md`; sin referencias a gestores de paquetes; verificación de enlaces V-03 |
-| AC-07 | Validador funciona y produce resultados reproducibles | PASS | `scripts/Validate-Soluctions1.ps1`; `reports/VALIDATION_REPORT_0.1.1.md` |
+| AC-06 | Guía de adopción técnicamente válida | PASS (revisión estática) | `docs/ADOPTION_GUIDE.md`; sin referencias a gestores de paquetes; V-03 |
+| AC-07 | Validador funciona y produce resultados reproducibles | PASS | `scripts/Validate-Soluctions1.ps1`; `reports/VALIDATION_REPORT_0.1.1.md` (14/14 PASS, exit 0) |
 | AC-08 | Pruebas de descubrimiento ejecutadas o limitaciones documentadas | PASS parcial: OpenCode PASS; Claude Code y GitHub Copilot BLOCKED y documentados | `reports/AGENT_COMPATIBILITY_0.1.1.md`; `evidence/OPENCODE_DISCOVERY_0.1.1.md` |
-| AC-09 | Diff revisado | PASS | Revisión de `git diff main...HEAD` antes del commit/PR |
+| AC-09 | Diff revisado y commit generado | PASS: commit `3ea46a26fe79f6e0458a99dc63690330bf505274` | `git show --stat 3ea46a2`; este informe |
 | AC-10 | Rama publicada y Pull Request preparado | PENDIENTE | Se actualiza tras push y preparación de PR |
 
 ## 3. Pruebas Ejecutadas
 
-| Test | Comando | Entorno | Resultado |
-|------|---------|---------|-----------|
-| Estado Git base | `git status --short --branch`; `git rev-parse HEAD`; `git log --oneline --decorate -5` | Windows 10 Pro, PowerShell 5.1 | PASS: `main` en `ce9b02e`, limpio |
-| Inventario baseline | `git ls-files` | Windows 10 Pro, PowerShell 5.1 | PASS: 24 archivos |
-| OpenCode versión | `opencode --version` | Windows 10 Pro, PowerShell 5.1 | PASS: `opencode v2.0.24` |
-| OpenCode descubrimiento | `opencode run --title "S1-0.1.1-discovery" "<prompt>"` (sesión nueva) | Windows 10 Pro, OpenCode v2.0.24, modelo por defecto | PASS: ciclo, estándar central y regla hipótesis correctos |
-| OpenCode segunda sesión | `opencode run --title "S1-0.1.1-discovery-2" "<prompt>"` | Windows 10 Pro, OpenCode v2.0.24 | PASS: `EXITCODE=0` |
-| Disponibilidad Claude Code | `Get-Command claude` | Windows 10 Pro, PowerShell 5.1 | BLOCKED: no disponible |
-| Disponibilidad Copilot | `copilot --version` | Windows 10 Pro, PowerShell 5.1 | BLOCKED: shim sin GitHub Copilot CLI (`EXIT=127`) |
-| Validador Soluctions1 | `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Validate-Soluctions1.ps1` | Windows 10 Pro, PowerShell 5.1.19041.6456 | PASS (ver `reports/VALIDATION_REPORT_0.1.1.md`) |
+| Test | Comando exacto | Entorno | Resultado |
+|------|----------------|---------|-----------|
+| Estado Git base | `git status --short --branch` | Windows 10 Pro, PowerShell 5.1 | `## main...origin/main` (limpio) |
+| Commit base | `git rev-parse HEAD` | Windows 10 Pro, PowerShell 5.1 | `ce9b02ed66206360d116d86133a68cf77a1765fa` |
+| Inventario baseline | `git ls-files` | Windows 10 Pro, PowerShell 5.1 | 24 archivos |
+| Validador (pre-commit) | `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Validate-Soluctions1.ps1` | Windows 10 Pro, PowerShell 5.1.19041.6456 | 14/14 PASS, exit 0 |
+| Validador (post-commit) | `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Validate-Soluctions1.ps1` | Windows 10 Pro, PowerShell 5.1.19041.6456 | 14/14 PASS, exit 0, commit `3ea46a2` |
+| OpenCode versión | `opencode --version` | Windows 10 Pro, PowerShell 5.1 | `opencode v2.0.24` |
+| OpenCode sesión 1 | `opencode run --title "S1-0.1.1-discovery" "<prompt>"` | Windows 10 Pro, OpenCode v2.0.24, modelo por defecto `deepseek-v4.1-flash-free` | PASS: ciclo, estándar central y regla hipótesis correctos |
+| OpenCode sesión 2 | `opencode run --title "S1-0.1.1-discovery-2" "<prompt>"` | Windows 10 Pro, OpenCode v2.0.24 | PASS: `EXITCODE=0` |
+| OpenCode sesión final | `opencode run --title "S1-0.1.1-discovery-final" "<prompt>"` | Windows 10 Pro, OpenCode v2.0.24, commit `3ea46a2` | PASS: ciclo, `docs/CORE_STANDARD.md`, FACT/HYPOTHESIS, `CLAUDE.md`; `EXITCODE=0` |
+| Claude Code disponibilidad | `Get-Command claude` | Windows 10 Pro, PowerShell 5.1 | BLOCKED: no disponible |
+| Copilot disponibilidad | `Get-Command copilot`; `copilot --version` | Windows 10 Pro, PowerShell 5.1 | BLOCKED: shim sin GitHub Copilot CLI (`EXIT=127`) |
+| GitHub CLI | `Get-Command gh` | Windows 10 Pro, PowerShell 5.1 | no disponible |
+| Búsqueda básica de secretos | `scripts/Validate-Soluctions1.ps1` (V-14) + `Select-String -Pattern 'BEGIN PRIVATE KEY|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}'` | Windows 10 Pro, PowerShell 5.1 | Sin coincidencias (NO garantiza ausencia total de secretos) |
+| Referencias prohibidas/obsoletas | `grep` lógico vía `Select-String`/herramienta grep sobre `CLAIUDE`, `knowledge/evidence`, `hash-pendiente`, `go.mod`, `package.json`, `requirements.txt` | Windows 10 Pro | Solo quedan menciones históricas en `reports/` (auditoría); documentación activa limpia |
 
 ## 4. Evidencia
 - **Comando**: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Validate-Soluctions1.ps1`
 - **Entorno**: Windows 10 Pro, PowerShell 5.1.19041.6456
 - **Versión**: Soluctions1 0.1.1; OpenCode v2.0.24
-- **Commit**: `ce9b02ed66206360d116d86133a68cf77a1765fa` (base) + commit de hardening de la rama `fix/soluctions1-hardening-0.1.1` (ver `reports/VALIDATION_REPORT_0.1.1.md`)
-- **Resultado**: ver `reports/VALIDATION_REPORT_0.1.1.md` y `evidence/VALIDATION_MANIFEST_0.1.1.md`
-- **Artefactos**: `reports/AUDIT_0.1.1_BASELINE.md`, `reports/AGENT_COMPATIBILITY_0.1.1.md`, `reports/VALIDATION_REPORT_0.1.1.md`, `evidence/VALIDATION_MANIFEST_0.1.1.md`, `evidence/OPENCODE_DISCOVERY_0.1.1.md`, `scripts/Validate-Soluctions1.ps1`
+- **Commit**: `3ea46a26fe79f6e0458a99dc63690330bf505274`
+- **Resultado**: 14/14 PASS, exit 0 (`PASS=14 FAIL=0 NOT VERIFIED=0 BLOCKED=0 NOT APPLICABLE=0`)
+- **Artefactos**:
+  - `reports/AUDIT_0.1.1_BASELINE.md`
+  - `reports/AGENT_COMPATIBILITY_0.1.1.md`
+  - `reports/VALIDATION_REPORT_0.1.1.md`
+  - `evidence/VALIDATION_MANIFEST_0.1.1.md`
+  - `evidence/OPENCODE_DISCOVERY_0.1.1.md`
+  - `scripts/Validate-Soluctions1.ps1`
 
 ## 5. Decisión
-- **Decisión**: ACEPTADO PARCIAL (pendiente de publicación) → se actualizará a ACEPTADO tras push/PR.
+- **Decisión**: ACEPTADO PARCIAL (pendiente de publicación de rama y preparación de PR) → se actualiza a ACEPTADO al publicar.
 - **Detalle**:
-  - Criterios documentales y validador: PASS.
-  - OpenCode: PASS.
-  - Claude Code y GitHub Copilot: BLOCKED por indisponibilidad de herramientas; limitaciones documentadas (no bloquea los criterios de aceptación de 0.1.1 según el alcance, pero impide declarar compatibilidad funcional con esas herramientas).
-  - Auditoría independiente: NOT VERIFIED (no hubo revisor independiente).
+  - Criterios documentales, metodológicos y validador: PASS.
+  - OpenCode: PASS en sesión nueva, incluida sesión final sobre el commit de hardening.
+  - Claude Code y GitHub Copilot: BLOCKED por indisponibilidad de herramientas; limitaciones documentadas. No impide cerrar los entregables de 0.1.1, pero impide declarar compatibilidad funcional con esas herramientas.
+  - Auditoría independiente: NOT VERIFIED (no hubo revisor independiente; el agente implementador realizó la verificación).
   - Publicación de rama/PR: pendiente al redactar; se registra al finalizar.
 
-## 6. Firmas
+## 6. Limitaciones
+- Solo OpenCode v2.0.24 fue probado realmente en sesión nueva.
+- Claude Code y GitHub Copilot no estaban disponibles: BLOCKED / NOT VERIFIED.
+- No se realizó auditoría independiente.
+- El validador comprueba consistencia documental; NO verifica integración funcional con agentes ni seguridad del software de proyectos consumidores.
+- La búsqueda textual de secretos es limitada y no garantiza ausencia total de secretos.
+- No se modificaron los repositorios de proyectos consumidores (MULTIMAKINA, MONITOR ni otros), en línea con las reglas de la misión.
+- La prueba de descubrimiento de OpenCode usó el modelo por defecto del entorno; no evaluó calidad de razonamiento.
+
+## 7. Riesgos Pendientes
+- Los adaptadores `CLAUDE.md` y `.github/copilot-instructions.md` no tienen verificación funcional con sus herramientas; requieren prueba al estar disponibles.
+- No hay CI que ejecute `scripts/Validate-Soluctions1.ps1` todavía (fuera de alcance 0.1.1; recomendado para 0.2).
+- Los proyectos consumidores aún no tienen instrucción local de integración implementada; la guía de adopción está lista para aplicarla.
+- Los patrones S1-001/002/003 siguen en estado Implementado; requieren evidencia reproducible en trabajos reales para elevar a Verificado.
+- No hay revisor independiente en el entorno; trabajos R3 futuros requieren aprobación humana y revisión independiente.
+
+## 8. Recomendación para Iniciar 0.2
+1. Ejecutar pruebas reales de `CLAUDE.md` con Claude Code y de `.github/copilot-instructions.md` con GitHub Copilot cuando estén disponibles, y actualizar `reports/AGENT_COMPATIBILITY_0.1.1.md` o crear el informe de 0.2.
+2. Añadir una instrucción local de integración de Soluctions1 en cada proyecto consumidor (LANDING-PROMO-ENGINE, GTA3-PILOT, PAEH-CORE) fijando versión/commit, usando la plantilla de `docs/ADOPTION_GUIDE.md`.
+3. Integrar `scripts/Validate-Soluctions1.ps1` en CI para ejecución automática en cada PR.
+4. Comenzar las funcionalidades de 0.2 (Agent Integration) solo sobre la base estable de 0.1.1; no adelantar 0.3/0.4.
+5. Obtener evidencia real de uso de los patrones documentados antes de promoverlos a Verificado.
+
+## 9. Pull Request
+- Rama: `fix/soluctions1-hardening-0.1.1` → `main`.
+- Título sugerido: `fix(framework): hardening y validación de Soluctions1 0.1.1`.
+- Estado: pendiente de publicación al redactar esta versión; ver actualización siguiente.
+
+## 10. Firmas
 - Agente implementador: hardening 0.1.1
 - Revisor independiente: NOT VERIFIED (no disponible)
-- Dueño humano: aprobación de publicación pendiente para el push/PR de la rama
+- Dueño humano: aprobación requerida para el push/PR de la rama
