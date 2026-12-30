@@ -5,10 +5,10 @@
 - **Fecha**: 2026-12-29
 - **Rama**: `fix/soluctions1-hardening-0.1.1`
 - **Commit base**: `ce9b02ed66206360d116d86133a68cf77a1765fa` (`feat: initialize Soluctions1 engineering framework 0.1.0`)
-- **Commit de hardening**: `3ea46a26fe79f6e0458a99dc63690330bf505274`
+- **Commits de hardening**: `3ea46a26fe79f6e0458a99dc63690330bf505274` (correcciones y validador) y `1ba84c3c39f48e28069aeb5591bcc98c1607403e` (evidencia y validación)
 - **Agente**: hardening 0.1.1 (implementación + autoevaluación)
 - **Riesgo**: R2 (documentación, validación y compatibilidad de agentes; sin cambios de producción)
-- **Estado de publicación**: pendiente de push/PR al redactar esta versión; se actualiza tras publicar la rama.
+- **Estado de publicación**: rama `fix/soluctions1-hardening-0.1.1` publicada en `origin`; Pull Request preparado (URL de creación manual; no se creó vía API porque `gh` y token GitHub no están disponibles en el entorno).
 
 ## 1. Resumen
 Se auditó Soluctions1 0.1.0 (24 archivos versionados), se corrigieron las inconsistencias documentales y metodológicas detectadas (AUD-01 a AUD-13), se creó el validador reproducible `scripts/Validate-Soluctions1.ps1` (14 comprobaciones) y se ejecutaron pruebas reales de descubrimiento con OpenCode v2.0.24 en tres sesiones nuevas. El validador devolvió 14/14 PASS sobre el commit de hardening `3ea46a2`. Claude Code y GitHub Copilot no estaban disponibles en el entorno: sus pruebas quedaron BLOCKED y documentadas.
@@ -26,7 +26,7 @@ Se auditó Soluctions1 0.1.0 (24 archivos versionados), se corrigieron las incon
 | AC-07 | Validador funciona y produce resultados reproducibles | PASS | `scripts/Validate-Soluctions1.ps1`; `reports/VALIDATION_REPORT_0.1.1.md` (14/14 PASS, exit 0) |
 | AC-08 | Pruebas de descubrimiento ejecutadas o limitaciones documentadas | PASS parcial: OpenCode PASS; Claude Code y GitHub Copilot BLOCKED y documentados | `reports/AGENT_COMPATIBILITY_0.1.1.md`; `evidence/OPENCODE_DISCOVERY_0.1.1.md` |
 | AC-09 | Diff revisado y commit generado | PASS: commit `3ea46a26fe79f6e0458a99dc63690330bf505274` | `git show --stat 3ea46a2`; este informe |
-| AC-10 | Rama publicada y Pull Request preparado | PENDIENTE | Se actualiza tras push y preparación de PR |
+| AC-10 | Rama publicada y Pull Request preparado | PASS | `git push -u origin fix/soluctions1-hardening-0.1.1`; `git ls-remote origin` devuelve `1ba84c3c39f48e28069aeb5591bcc98c1607403e`; URL de PR: https://github.com/horebazo961/Soluctions1/pull/new/fix/soluctions1-hardening-0.1.1 |
 
 ## 3. Pruebas Ejecutadas
 
@@ -62,13 +62,14 @@ Se auditó Soluctions1 0.1.0 (24 archivos versionados), se corrigieron las incon
   - `scripts/Validate-Soluctions1.ps1`
 
 ## 5. Decisión
-- **Decisión**: ACEPTADO PARCIAL (pendiente de publicación de rama y preparación de PR) → se actualiza a ACEPTADO al publicar.
+- **Decisión**: **ACEPTADO** para la versión 0.1.1 (hardening documental y validación básica), con limitaciones explícitas.
 - **Detalle**:
-  - Criterios documentales, metodológicos y validador: PASS.
-  - OpenCode: PASS en sesión nueva, incluida sesión final sobre el commit de hardening.
+  - Criterios documentales, metodológicos y validador: PASS (14/14).
+  - OpenCode v2.0.24: PASS en sesiones nuevas, incluida sesión final sobre el commit `3ea46a2` con `EXITCODE=0`.
   - Claude Code y GitHub Copilot: BLOCKED por indisponibilidad de herramientas; limitaciones documentadas. No impide cerrar los entregables de 0.1.1, pero impide declarar compatibilidad funcional con esas herramientas.
   - Auditoría independiente: NOT VERIFIED (no hubo revisor independiente; el agente implementador realizó la verificación).
-  - Publicación de rama/PR: pendiente al redactar; se registra al finalizar.
+  - Rama publicada y PR preparado: PASS (URL de creación manual; no se creó el PR vía API por falta de `gh`/token).
+  - No se realizó merge a `main` ni se creó tag de versión.
 
 ## 6. Limitaciones
 - Solo OpenCode v2.0.24 fue probado realmente en sesión nueva.
@@ -78,6 +79,8 @@ Se auditó Soluctions1 0.1.0 (24 archivos versionados), se corrigieron las incon
 - La búsqueda textual de secretos es limitada y no garantiza ausencia total de secretos.
 - No se modificaron los repositorios de proyectos consumidores (MULTIMAKINA, MONITOR ni otros), en línea con las reglas de la misión.
 - La prueba de descubrimiento de OpenCode usó el modelo por defecto del entorno; no evaluó calidad de razonamiento.
+- `gh` no está instalado y no hay `GITHUB_TOKEN`/`GH_TOKEN` en el entorno: el PR no se creó automáticamente; se dejó URL de creación y título/cuerpo preparados.
+- No se creó tag de versión ni se hizo merge a `main` (pendiente de revisión/aprobación humana del PR).
 
 ## 7. Riesgos Pendientes
 - Los adaptadores `CLAUDE.md` y `.github/copilot-instructions.md` no tienen verificación funcional con sus herramientas; requieren prueba al estar disponibles.
@@ -95,8 +98,16 @@ Se auditó Soluctions1 0.1.0 (24 archivos versionados), se corrigieron las incon
 
 ## 9. Pull Request
 - Rama: `fix/soluctions1-hardening-0.1.1` → `main`.
-- Título sugerido: `fix(framework): hardening y validación de Soluctions1 0.1.1`.
-- Estado: pendiente de publicación al redactar esta versión; ver actualización siguiente.
+- Rama publicada en `origin`: https://github.com/horebazo961/Soluctions1/tree/fix/soluctions1-hardening-0.1.1
+- URL para crear el PR: https://github.com/horebazo961/Soluctions1/pull/new/fix/soluctions1-hardening-0.1.1
+- URL de comparación: https://github.com/horebazo961/Soluctions1/compare/main...fix/soluctions1-hardening-0.1.1?expand=1
+- Título sugerido: `fix(framework): hardening y validación de Soluctions1 0.1.1`
+- Cuerpo sugerido:
+  - Resume la auditoría baseline y las correcciones AUD-01 a AUD-13.
+  - Referencia `reports/AUDIT_0.1.1_BASELINE.md`, `reports/ACCEPTANCE_0.1.1.md`, `reports/AGENT_COMPATIBILITY_0.1.1.md`, `evidence/VALIDATION_MANIFEST_0.1.1.md` y `scripts/Validate-Soluctions1.ps1`.
+  - Indica validación 14/14 PASS en `3ea46a2`; OpenCode PASS; Claude Code y Copilot BLOCKED; auditoría independiente NOT VERIFIED.
+  - No incluye merge ni tag.
+- Estado: rama publicada y PR preparado; creación del PR requiere acceso web/credenciales no disponibles en el entorno. No se hizo merge automáticamente.
 
 ## 10. Firmas
 - Agente implementador: hardening 0.1.1
