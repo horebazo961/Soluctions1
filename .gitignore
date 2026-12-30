@@ -1,0 +1,39 @@
+# Soluctions1 Framework - gitignore
+# Evidencias y artefactos generados (no versionar en repositorio central)
+*.log
+*.sql.gz
+backups/
+*.tmp
+
+# Evidencias locales por proyecto (evidencia generada por agente, no framework base)
+knowledge/evidence/**
+
+# Configuraciones locales de agente
+.env.local
+*.local
+
+# Archivos de sistema del operador
+.DS_Store
+Thumbs.db
+
+# Node_modules (si este framework fuera consumido como proyecto Node)
+/node_modules
+/yarn.lock
+/p-lock.json
+
+# Virtual Python environments (si este framework fuera consumido como proyecto Python)
+/venv
+/.venv
+
+# Build artefacts
+/dist
+/build
+/.parcel-cache
+
+# IDE specific
+/.vscode/
+/.human/
+
+# Framework internal generated files
+/docs/*.md.evidence
+/templates/*.generated
